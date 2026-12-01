@@ -8,26 +8,26 @@ const jsxInJs = () => ({
   async transform(code, id) {
     if (!/src\/.*\.js$/.test(id)) return null;
     return await transformWithOxc(code, id, { lang: "jsx" });
-  }
+  },
 });
 
 export default defineConfig({
   plugins: [jsxInJs(), commonjs(), react()],
   define: {
-    "process.env": {}
+    "process.env": {},
   },
   optimizeDeps: {
     rolldownOptions: {
       moduleTypes: {
-        ".js": "jsx"
-      }
-    }
+        ".js": "jsx",
+      },
+    },
   },
   server: {
     port: 3000,
-    open: true
+    open: true,
   },
   build: {
-    outDir: "build"
-  }
+    outDir: "build",
+  },
 });
