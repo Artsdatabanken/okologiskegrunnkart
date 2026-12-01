@@ -1,4 +1,5 @@
 import L from "leaflet";
+import { useNavigate } from "react-router-dom";
 import "./TileLayer.CachedOverview";
 // -- WEBPACK: Load styles --
 import "leaflet/dist/leaflet.css";
@@ -1092,4 +1093,9 @@ class Leaflet extends React.Component {
   }
 }
 
-export default Leaflet;
+function LeafletWithNavigate(props) {
+  const navigate = useNavigate();
+  return <Leaflet {...props} navigate={navigate} />;
+}
+
+export default LeafletWithNavigate;

@@ -2950,8 +2950,19 @@ function AppWithRouter(props) {
   const location = useLocation();
   const navigate = useNavigate();
   const params = useParams();
+  const history = {
+    push: (path, state) => navigate(path, { state }),
+    replace: (path, state) => navigate(path, { replace: true, state }),
+    goBack: () => navigate(-1)
+  };
   return (
-    <App {...props} location={location} navigate={navigate} params={params} />
+    <App
+      {...props}
+      location={location}
+      navigate={navigate}
+      params={params}
+      history={history}
+    />
   );
 }
 
