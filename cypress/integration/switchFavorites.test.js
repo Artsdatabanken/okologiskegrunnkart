@@ -79,11 +79,11 @@ describe("Swicth Between All Layers and Favorite Layers Tests", () => {
 
     // Intercept requests
     cy.intercept(
-      Cypress.env("baseapi") +
-        "/rpc/stedsnavn?lng=12.392578125&lat=64.63329214257159&zoom=7"
+      Cypress.expose("baseapi") +
+        "/rpc/stedsnavn?lng=12.392578125&lat=64.63329214257159&zoom=7",
     ).as("getPlaceData");
     cy.intercept(
-      "https://ws.geonorge.no/adresser/v1/sok?kommunenummer=5046&gardsnummer=85&bruksnummer=1&treffPerSide=100"
+      "https://ws.geonorge.no/adresser/v1/sok?kommunenummer=5046&gardsnummer=85&bruksnummer=1&treffPerSide=100",
     ).as("getAddressData");
 
     // Click on map
@@ -108,7 +108,7 @@ describe("Swicth Between All Layers and Favorite Layers Tests", () => {
 
     // Intercept request
     cy.intercept(
-      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr&query_layers=Fredete_arter_omr&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr&query_layers=Fredete_arter_omr&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfoFredete");
 
     // Activate sublayer Fredete arter - områder
@@ -197,7 +197,7 @@ describe("Swicth Between All Layers and Favorite Layers Tests", () => {
 
     // Intercept request
     cy.intercept(
-      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr%2CFredete_arter_pkt&query_layers=Fredete_arter_omr%2CFredete_arter_pkt&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr%2CFredete_arter_pkt&query_layers=Fredete_arter_omr%2CFredete_arter_pkt&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfoFredete");
 
     // Activate sublayer Fredete arter - punkt
@@ -226,7 +226,7 @@ describe("Swicth Between All Layers and Favorite Layers Tests", () => {
 
     // Intercept request
     cy.intercept(
-      "https://kart.artsdatabanken.no/WMS/artskart.aspx?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Artskart&query_layers=Artskart&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://kart.artsdatabanken.no/WMS/artskart.aspx?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Artskart&query_layers=Artskart&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfoRødlista");
 
     // Activate layer Arter - Rødlista
@@ -247,7 +247,7 @@ describe("Swicth Between All Layers and Favorite Layers Tests", () => {
     cy.url().should("include", "lat=64.63329");
     cy.url().should(
       "include",
-      "layers=222,223,29,38,39,40,41,42,43&favorites=true"
+      "layers=222,223,29,38,39,40,41,42,43&favorites=true",
     );
 
     // Check new layers are visible
@@ -270,7 +270,7 @@ describe("Swicth Between All Layers and Favorite Layers Tests", () => {
   it("Switch to all layers from kartlag", () => {
     // Intercept request
     cy.intercept(
-      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr&query_layers=Fredete_arter_omr&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr&query_layers=Fredete_arter_omr&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfoFredete");
 
     // Change to all layers
@@ -319,10 +319,10 @@ describe("Swicth Between All Layers and Favorite Layers Tests", () => {
   it("Switch to favorite layers from kartlag", () => {
     // Intercept request
     cy.intercept(
-      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr%2CFredete_arter_pkt&query_layers=Fredete_arter_omr%2CFredete_arter_pkt&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr%2CFredete_arter_pkt&query_layers=Fredete_arter_omr%2CFredete_arter_pkt&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfoFredete");
     cy.intercept(
-      "https://kart.artsdatabanken.no/WMS/artskart.aspx?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Artskart&query_layers=Artskart&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://kart.artsdatabanken.no/WMS/artskart.aspx?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Artskart&query_layers=Artskart&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfoRødlista");
 
     // Change to favorite layers
@@ -354,7 +354,7 @@ describe("Swicth Between All Layers and Favorite Layers Tests", () => {
     cy.url().should("include", "lat=64.63329");
     cy.url().should(
       "include",
-      "layers=222,223,29,38,39,40,41,42,43&favorites=true"
+      "layers=222,223,29,38,39,40,41,42,43&favorites=true",
     );
 
     // Check new layers are visible
@@ -377,7 +377,7 @@ describe("Swicth Between All Layers and Favorite Layers Tests", () => {
   it("Switch to all layers from drawer menu", () => {
     // Intercept request
     cy.intercept(
-      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr&query_layers=Fredete_arter_omr&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr&query_layers=Fredete_arter_omr&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfoFredete");
 
     // Change to all layers
@@ -426,10 +426,10 @@ describe("Swicth Between All Layers and Favorite Layers Tests", () => {
   it("Switch to favorite layers from drawer menu", () => {
     // Intercept request
     cy.intercept(
-      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr%2CFredete_arter_pkt&query_layers=Fredete_arter_omr%2CFredete_arter_pkt&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr%2CFredete_arter_pkt&query_layers=Fredete_arter_omr%2CFredete_arter_pkt&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfoFredete");
     cy.intercept(
-      "https://kart.artsdatabanken.no/WMS/artskart.aspx?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Artskart&query_layers=Artskart&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://kart.artsdatabanken.no/WMS/artskart.aspx?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Artskart&query_layers=Artskart&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfoRødlista");
 
     // Change to favorite layers
@@ -461,7 +461,7 @@ describe("Swicth Between All Layers and Favorite Layers Tests", () => {
     cy.url().should("include", "lat=64.63329");
     cy.url().should(
       "include",
-      "layers=222,223,29,38,39,40,41,42,43&favorites=true"
+      "layers=222,223,29,38,39,40,41,42,43&favorites=true",
     );
 
     // Check new layers are visible
@@ -550,7 +550,7 @@ describe("Swicth Between All Layers and Favorite Layers Tests", () => {
 
     // Intercept request
     cy.intercept(
-      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr&query_layers=Fredete_arter_omr&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr&query_layers=Fredete_arter_omr&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfoFredete");
 
     // Change to all layers

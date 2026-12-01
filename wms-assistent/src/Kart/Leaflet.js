@@ -1,4 +1,5 @@
 import L, { LatLng } from "leaflet";
+import { useNavigate } from "react-router-dom";
 // -- WEBPACK: Load styles --
 import "leaflet/dist/leaflet.css";
 import React from "react";
@@ -25,7 +26,7 @@ class Leaflet extends React.Component {
       maxZoom: MAX_MAP_ZOOM_LEVEL
     };
 
-    if(map) {
+    if (map) {
       map.off();
       map.remove();
     }
@@ -181,4 +182,9 @@ class Leaflet extends React.Component {
   }
 }
 
-export default Leaflet;
+function LeafletWithNavigate(props) {
+  const navigate = useNavigate();
+  return <Leaflet {...props} navigate={navigate} />;
+}
+
+export default LeafletWithNavigate;

@@ -29,7 +29,7 @@ describe("URL Update Tests", () => {
     cy.startDesktop();
 
     // Use favorites
-    cy.visit(Cypress.env("baseurl") + "?favorites=true");
+    cy.visit(Cypress.expose("baseurl") + "?favorites=true");
 
     // Check favorites are not being used
     // App redirects to all layers when no favourites are defined
@@ -74,7 +74,7 @@ describe("URL Update Tests", () => {
     cy.get(".kartlag_fanen").contains("Arter - Rødlista");
     cy.get(".kartlag_fanen").should(
       "not.contain",
-      "Naturtyper - DN Håndbok 13"
+      "Naturtyper - DN Håndbok 13",
     );
 
     // Check URL
@@ -91,7 +91,7 @@ describe("URL Update Tests", () => {
       .should("have.length", 2);
 
     // Change to all layers
-    cy.visit(Cypress.env("baseurl") + "?favorites=false");
+    cy.visit(Cypress.expose("baseurl") + "?favorites=false");
 
     // Check favorites are not being used
     // App redirects to all layers when no favourites are defined
@@ -104,7 +104,7 @@ describe("URL Update Tests", () => {
 
   it("Select active layers for all layers through URL", () => {
     // Activate layers 222
-    cy.visit(Cypress.env("baseurl") + "?layers=222&favorites=false");
+    cy.visit(Cypress.expose("baseurl") + "?layers=222&favorites=false");
     cy.wait(1000);
 
     // Check favorites are not being used and layer is visible
@@ -121,7 +121,7 @@ describe("URL Update Tests", () => {
       .should("have.length", 3);
 
     // Activate layers 222 and 223
-    cy.visit(Cypress.env("baseurl") + "?layers=222,223&favorites=false");
+    cy.visit(Cypress.expose("baseurl") + "?layers=222,223&favorites=false");
     cy.wait(1000);
 
     // Check favorites are not being used and layers are visible
@@ -147,7 +147,7 @@ describe("URL Update Tests", () => {
     cy.get(".kartlag_fanen").contains("Arter - Rødlista");
     cy.get(".kartlag_fanen").should(
       "not.contain",
-      "Naturtyper - DN Håndbok 13"
+      "Naturtyper - DN Håndbok 13",
     );
     cy.get(badgePath2).should("have.class", "MuiBadge-invisible");
     cy.get(".leaflet-container")
@@ -173,7 +173,7 @@ describe("URL Update Tests", () => {
 
   it("Select active layers for favorites through URL", () => {
     // Activate layers 222
-    cy.visit(Cypress.env("baseurl") + "?layers=222&favorites=true");
+    cy.visit(Cypress.expose("baseurl") + "?layers=222&favorites=true");
     cy.wait(1000);
 
     // Check favorites are being used and layer is visible
@@ -183,7 +183,7 @@ describe("URL Update Tests", () => {
     cy.get(".kartlag_fanen").contains("Arter - Rødlista");
     cy.get(".kartlag_fanen").should(
       "not.contain",
-      "Naturtyper - DN Håndbok 13"
+      "Naturtyper - DN Håndbok 13",
     );
     cy.get(badgePath2).should("contain", "1");
 
@@ -193,7 +193,7 @@ describe("URL Update Tests", () => {
       .should("have.length", 3);
 
     // Activate layers 222 and 223
-    cy.visit(Cypress.env("baseurl") + "?layers=222,223&favorites=true");
+    cy.visit(Cypress.expose("baseurl") + "?layers=222,223&favorites=true");
     cy.wait(1000);
 
     // Check favorites are being used and layers are visible
@@ -203,7 +203,7 @@ describe("URL Update Tests", () => {
     cy.get(".kartlag_fanen").contains("Arter - Rødlista");
     cy.get(".kartlag_fanen").should(
       "not.contain",
-      "Naturtyper - DN Håndbok 13"
+      "Naturtyper - DN Håndbok 13",
     );
     cy.get(badgePath2).should("contain", "2");
 
@@ -237,7 +237,7 @@ describe("URL Update Tests", () => {
     cy.get(".kartlag_fanen").contains("Arter - Rødlista");
     cy.get(".kartlag_fanen").should(
       "not.contain",
-      "Naturtyper - DN Håndbok 13"
+      "Naturtyper - DN Håndbok 13",
     );
     cy.get(badgePath2).should("contain", "2");
     cy.get(".leaflet-container")
@@ -249,20 +249,20 @@ describe("URL Update Tests", () => {
   it("Select active layers and coordinates for all layers through URL", () => {
     // Intercept requests
     cy.intercept(
-      Cypress.env("baseapi") +
-        "/rpc/stedsnavn?lng=12.392578125&lat=64.63329214257159&zoom=6"
+      Cypress.expose("baseapi") +
+        "/rpc/stedsnavn?lng=12.392578125&lat=64.63329214257159&zoom=6",
     ).as("getPlaceData");
     cy.intercept(
-      "https://ws.geonorge.no/adresser/v1/sok?kommunenummer=5046&gardsnummer=85&bruksnummer=1&treffPerSide=100"
+      "https://ws.geonorge.no/adresser/v1/sok?kommunenummer=5046&gardsnummer=85&bruksnummer=1&treffPerSide=100",
     ).as("getAddressData");
     cy.intercept(
-      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr%2CFredete_arter_pkt&query_layers=Fredete_arter_omr%2CFredete_arter_pkt&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr%2CFredete_arter_pkt&query_layers=Fredete_arter_omr%2CFredete_arter_pkt&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfoArt");
 
     // Activate layers 222 and 223
     cy.visit(
-      Cypress.env("baseurl") +
-        "?lng=12.392578125&lat=64.63329214257159&layers=222,223&favorites=false"
+      Cypress.expose("baseurl") +
+        "?lng=12.392578125&lat=64.63329214257159&layers=222,223&favorites=false",
     );
     cy.wait("@getPlaceData");
     cy.wait("@getAddressData");
@@ -279,7 +279,7 @@ describe("URL Update Tests", () => {
     // Check infobox contains correct data
     cy.get("img.leaflet-marker-icon").should("not.be.null");
     cy.get(".infobox-container-side.infobox-open").contains(
-      "Råbesdalen naturreservat"
+      "Råbesdalen naturreservat",
     );
     cy.get(".infobox-container-side.infobox-open").contains("verneområde");
     cy.get(".infobox-container-side").contains("Trøndelag - Trööndelage");
@@ -287,7 +287,7 @@ describe("URL Update Tests", () => {
     cy.get(".infobox-container-side.infobox-open").contains("Høylandet");
     cy.get(".infobox-container-side.infobox-open").contains("5046");
     cy.get(".infobox-container-side.infobox-open").contains(
-      "Skarlandssetran 1"
+      "Skarlandssetran 1",
     );
     cy.get(".infobox-container-side.infobox-open").contains("85 / 1");
     cy.get(".infobox-container-side").contains("64.6333° N 12.3926° Ø");
@@ -308,18 +308,18 @@ describe("URL Update Tests", () => {
     cy.get(".kartlag_fanen").contains("Arter - Rødlista");
     cy.get(".kartlag_fanen").should(
       "not.contain",
-      "Naturtyper - DN Håndbok 13"
+      "Naturtyper - DN Håndbok 13",
     );
     cy.get(badgePath2).should("have.class", "MuiBadge-invisible");
     cy.get(".infobox-container-side.infobox-open").contains(
-      "Råbesdalen naturreservat"
+      "Råbesdalen naturreservat",
     );
     cy.get(".leaflet-container")
       .find(".leaflet-layer ")
       .should("have.length", 2);
     cy.url().should(
       "include",
-      "?lng=12.392578125&lat=64.63329214257159&favorites=true"
+      "?lng=12.392578125&lat=64.63329214257159&favorites=true",
     );
 
     // Change back to all layers ans check that URL is as expected
@@ -333,34 +333,34 @@ describe("URL Update Tests", () => {
     cy.get(".kartlag_fanen").contains("Naturtyper - DN Håndbok 13");
     cy.get(badgePath2).should("contain", "2");
     cy.get(".infobox-container-side.infobox-open").contains(
-      "Råbesdalen naturreservat"
+      "Råbesdalen naturreservat",
     );
     cy.get(".leaflet-container")
       .find(".leaflet-layer ")
       .should("have.length", 4);
     cy.url().should(
       "include",
-      "?lng=12.392578125&lat=64.63329214257159&layers=222,223&favorites=false"
+      "?lng=12.392578125&lat=64.63329214257159&layers=222,223&favorites=false",
     );
   });
 
   it("Select active layers and coordinates for favorites through URL", () => {
     // Intercept requests
     cy.intercept(
-      Cypress.env("baseapi") +
-        "/rpc/stedsnavn?lng=12.392578125&lat=64.63329214257159&zoom=6"
+      Cypress.expose("baseapi") +
+        "/rpc/stedsnavn?lng=12.392578125&lat=64.63329214257159&zoom=6",
     ).as("getPlaceData");
     cy.intercept(
-      "https://ws.geonorge.no/adresser/v1/sok?kommunenummer=5046&gardsnummer=85&bruksnummer=1&treffPerSide=100"
+      "https://ws.geonorge.no/adresser/v1/sok?kommunenummer=5046&gardsnummer=85&bruksnummer=1&treffPerSide=100",
     ).as("getAddressData");
     cy.intercept(
-      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr%2CFredete_arter_pkt&query_layers=Fredete_arter_omr%2CFredete_arter_pkt&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr%2CFredete_arter_pkt&query_layers=Fredete_arter_omr%2CFredete_arter_pkt&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfoArt");
 
     // Activate layers 222 and 223
     cy.visit(
-      Cypress.env("baseurl") +
-        "?lng=12.392578125&lat=64.63329214257159&layers=222,223&favorites=true"
+      Cypress.expose("baseurl") +
+        "?lng=12.392578125&lat=64.63329214257159&layers=222,223&favorites=true",
     );
     cy.wait("@getPlaceData");
     cy.wait("@getAddressData");
@@ -373,14 +373,14 @@ describe("URL Update Tests", () => {
     cy.get(".kartlag_fanen").contains("Arter - Rødlista");
     cy.get(".kartlag_fanen").should(
       "not.contain",
-      "Naturtyper - DN Håndbok 13"
+      "Naturtyper - DN Håndbok 13",
     );
     cy.get(badgePath2).should("contain", "2");
 
     // Check infobox contains correct data
     cy.get("img.leaflet-marker-icon").should("not.be.null");
     cy.get(".infobox-container-side.infobox-open").contains(
-      "Råbesdalen naturreservat"
+      "Råbesdalen naturreservat",
     );
     cy.get(".infobox-container-side.infobox-open").contains("verneområde");
     cy.get(".infobox-container-side").contains("Trøndelag - Trööndelage");
@@ -388,7 +388,7 @@ describe("URL Update Tests", () => {
     cy.get(".infobox-container-side.infobox-open").contains("Høylandet");
     cy.get(".infobox-container-side.infobox-open").contains("5046");
     cy.get(".infobox-container-side.infobox-open").contains(
-      "Skarlandssetran 1"
+      "Skarlandssetran 1",
     );
     cy.get(".infobox-container-side.infobox-open").contains("85 / 1");
     cy.get(".infobox-container-side").contains("64.6333° N 12.3926° Ø");
@@ -410,14 +410,14 @@ describe("URL Update Tests", () => {
     cy.get(".kartlag_fanen").contains("Naturtyper - DN Håndbok 13");
     cy.get(badgePath2).should("have.class", "MuiBadge-invisible");
     cy.get(".infobox-container-side.infobox-open").contains(
-      "Råbesdalen naturreservat"
+      "Råbesdalen naturreservat",
     );
     cy.get(".leaflet-container")
       .find(".leaflet-layer ")
       .should("have.length", 2);
     cy.url().should(
       "include",
-      "?lng=12.392578125&lat=64.63329214257159&favorites=false"
+      "?lng=12.392578125&lat=64.63329214257159&favorites=false",
     );
 
     // Change back to favorites ans check that URL is as expected
@@ -430,18 +430,18 @@ describe("URL Update Tests", () => {
     cy.get(".kartlag_fanen").contains("Arter - Rødlista");
     cy.get(".kartlag_fanen").should(
       "not.contain",
-      "Naturtyper - DN Håndbok 13"
+      "Naturtyper - DN Håndbok 13",
     );
     cy.get(badgePath2).should("contain", "2");
     cy.get(".infobox-container-side.infobox-open").contains(
-      "Råbesdalen naturreservat"
+      "Råbesdalen naturreservat",
     );
     cy.get(".leaflet-container")
       .find(".leaflet-layer ")
       .should("have.length", 4);
     cy.url().should(
       "include",
-      "?lng=12.392578125&lat=64.63329214257159&layers=222,223&favorites=true"
+      "?lng=12.392578125&lat=64.63329214257159&layers=222,223&favorites=true",
     );
   });
 });

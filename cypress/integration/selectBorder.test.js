@@ -16,7 +16,7 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
     // Pan window and zoom again
     cy.get(".leaflet-container").dragMapFromCenter({
       xMoveFactor: 0.6,
-      yMoveFactor: -1
+      yMoveFactor: -1,
     });
     cy.wait(350);
     cy.get('a[title="Zoom in"]').click();
@@ -24,15 +24,15 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
 
     // Intercept requests
     cy.intercept(
-      Cypress.env("baseapi") +
-        "/rpc/stedsnavn?lng=12.623291015625&lat=64.22250669960073&zoom=10"
+      Cypress.expose("baseapi") +
+        "/rpc/stedsnavn?lng=12.623291015625&lat=64.22250669960073&zoom=10",
     ).as("getPlaceData");
     cy.intercept(
-      "https://ws.geonorge.no/adresser/v1/sok?kommunenummer=5041&gardsnummer=37&bruksnummer=1&treffPerSide=100"
+      "https://ws.geonorge.no/adresser/v1/sok?kommunenummer=5041&gardsnummer=37&bruksnummer=1&treffPerSide=100",
     ).as("getAddressData");
     cy.intercept(
-      Cypress.env("baseapi") +
-        "/rpc/punkt?lat=64.22250669960073&lng=12.623291015625"
+      Cypress.expose("baseapi") +
+        "/rpc/punkt?lat=64.22250669960073&lng=12.623291015625",
     ).as("getPolygon");
 
     // Click on map
@@ -107,8 +107,8 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
 
     // Intercept request
     cy.intercept(
-      Cypress.env("baseapi") +
-        "/rpc/punkt?lat=64.22250669960073&lng=12.623291015625"
+      Cypress.expose("baseapi") +
+        "/rpc/punkt?lat=64.22250669960073&lng=12.623291015625",
     ).as("getPolygon");
 
     // Polygon should be visible after clicking on map
