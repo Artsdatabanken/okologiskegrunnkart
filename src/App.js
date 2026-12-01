@@ -1,5 +1,5 @@
 import React from "react";
-import { withRouter } from "react-router";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { SettingsContext } from "./SettingsContext";
 import backend from "./Funksjoner/backend";
 import KartlagFanen from "./Okologiskegrunnkart/KartlagFanen";
@@ -2946,4 +2946,13 @@ class App extends React.Component {
   static contextType = SettingsContext;
 }
 
-export default withRouter(App);
+function AppWithRouter(props) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const params = useParams();
+  return (
+    <App {...props} location={location} navigate={navigate} params={params} />
+  );
+}
+
+export default AppWithRouter;
