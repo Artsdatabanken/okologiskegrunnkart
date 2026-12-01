@@ -35,8 +35,8 @@ const wms_api = {
     }
   }
 };*/
+import { XMLParser } from "fast-xml-parser";
 
-const { XMLParser } = require("fast-xml-parser");
 const options = {
   ignoreAttributes: false,
   attributeNamePrefix: "",
