@@ -3,18 +3,22 @@ name: build and test PR
 on:
   pull_request:
     branches:
-      - '*'
+      - "*"
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: Use Node.js
-        uses: actions/setup-node@v3
-      - run: npm install
-      - run: npm run build
-      - run: cd wms-assistent
-      - run: npm install
-      - run: npm run build
-      - run: cd ..
+        uses: actions/setup-node@v4
+      - name: Install root dependencies
+        run: npm install
+      - name: Build root project
+        run: npm run build
+      - name: Install wms-assistent dependencies
+        run: npm install
+        working-directory: wms-assistent
+      - name: Build wms-assistent
+        run: npm run build
+        working-directory: wms-assistent
