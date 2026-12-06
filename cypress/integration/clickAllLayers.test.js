@@ -44,11 +44,11 @@ describe("Click on Map with Selected Layers Tests", () => {
 
     // Intercept requests
     cy.intercept(
-      Cypress.env("baseapi") +
-        "/rpc/stedsnavn?lng=11.953125000000002&lat=64.3113485053558&zoom=7"
+      Cypress.expose("baseapi") +
+        "/rpc/stedsnavn?lng=11.953125000000002&lat=64.3113485053558&zoom=7",
     ).as("getPlaceData");
     cy.intercept(
-      "https://ws.geonorge.no/adresser/v1/sok?kommunenummer=5047&gardsnummer=86&bruksnummer=1&treffPerSide=100"
+      "https://ws.geonorge.no/adresser/v1/sok?kommunenummer=5047&gardsnummer=86&bruksnummer=1&treffPerSide=100",
     ).as("getAddressData");
 
     // Click on map
@@ -72,7 +72,7 @@ describe("Click on Map with Selected Layers Tests", () => {
     cy.get(".infobox-container-side.infobox-open").contains("Overhalla");
     cy.get(".infobox-container-side.infobox-open").contains("5047");
     cy.get(".infobox-container-side.infobox-open").contains(
-      "Midter-Bangsjøen 4"
+      "Midter-Bangsjøen 4",
     );
     cy.get(".infobox-container-side.infobox-open").contains("86 / 1");
     cy.get(".infobox-container-side").contains("64.3113° N 11.9531° Ø");
@@ -131,13 +131,13 @@ describe("Click on Map with Selected Layers Tests", () => {
 
     // Intercept requests
     cy.intercept(
-      "https://kart.artsdatabanken.no/WMS/artskart.aspx?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Artskart%2CRE%2CCR%2CEN%2CVU%2CNT%2CDD&query_layers=Artskart%2CRE%2CCR%2CEN%2CVU%2CNT%2CDD&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.30134850535579%2C11.943125000000002%2C64.3213485053558%2C11.963125000000002"
+      "https://kart.artsdatabanken.no/WMS/artskart.aspx?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Artskart%2CRE%2CCR%2CEN%2CVU%2CNT%2CDD&query_layers=Artskart%2CRE%2CCR%2CEN%2CVU%2CNT%2CDD&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.30134850535579%2C11.943125000000002%2C64.3213485053558%2C11.963125000000002",
     ).as("getFeatureInfoArt");
     cy.intercept(
-      "https://wms.nibio.no/cgi-bin/ar5?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Arealtype%2CJordbruksareal%2CTreslag&query_layers=Arealtype%2CJordbruksareal%2CTreslag&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.30134850535579%2C11.943125000000002%2C64.3213485053558%2C11.963125000000002"
+      "https://wms.nibio.no/cgi-bin/ar5?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Arealtype%2CJordbruksareal%2CTreslag&query_layers=Arealtype%2CJordbruksareal%2CTreslag&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.30134850535579%2C11.943125000000002%2C64.3213485053558%2C11.963125000000002",
     ).as("getFeatureInfoArea");
     cy.intercept(
-      "https://kart.miljodirektoratet.no/arcgis/services/naturtyper_hb13/mapserver/WMSServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=hovednaturtype_hb13_andre_viktige%2Chovednaturtype_hb13_ferskvann_vatmark%2Chovednaturtype_hb13_fjell%2Chovednaturtype_hb13_kulturlandskap%2Chovednaturtype_hb13_kyst_havstrand%2Chovednaturtype_hb13_myr_og_kilde%2Chovednaturtype_hb13_rasmark_berg_kantkratt%2Chovednaturtype_hb13_skog%2Cnaturtyper_hb13_alle&query_layers=hovednaturtype_hb13_andre_viktige%2Chovednaturtype_hb13_ferskvann_vatmark%2Chovednaturtype_hb13_fjell%2Chovednaturtype_hb13_kulturlandskap%2Chovednaturtype_hb13_kyst_havstrand%2Chovednaturtype_hb13_myr_og_kilde%2Chovednaturtype_hb13_rasmark_berg_kantkratt%2Chovednaturtype_hb13_skog%2Cnaturtyper_hb13_alle&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.30134850535579%2C11.943125000000002%2C64.3213485053558%2C11.963125000000002"
+      "https://kart.miljodirektoratet.no/arcgis/services/naturtyper_hb13/mapserver/WMSServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=hovednaturtype_hb13_andre_viktige%2Chovednaturtype_hb13_ferskvann_vatmark%2Chovednaturtype_hb13_fjell%2Chovednaturtype_hb13_kulturlandskap%2Chovednaturtype_hb13_kyst_havstrand%2Chovednaturtype_hb13_myr_og_kilde%2Chovednaturtype_hb13_rasmark_berg_kantkratt%2Chovednaturtype_hb13_skog%2Cnaturtyper_hb13_alle&query_layers=hovednaturtype_hb13_andre_viktige%2Chovednaturtype_hb13_ferskvann_vatmark%2Chovednaturtype_hb13_fjell%2Chovednaturtype_hb13_kulturlandskap%2Chovednaturtype_hb13_kyst_havstrand%2Chovednaturtype_hb13_myr_og_kilde%2Chovednaturtype_hb13_rasmark_berg_kantkratt%2Chovednaturtype_hb13_skog%2Cnaturtyper_hb13_alle&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.30134850535579%2C11.943125000000002%2C64.3213485053558%2C11.963125000000002",
     ).as("getFeatureInfoNatur");
 
     // Activate all layers
@@ -183,17 +183,17 @@ describe("Click on Map with Selected Layers Tests", () => {
     // Click on empty results doesn't change anything
     cy.get(resultPath1).click();
     cy.get(".infobox-container-side .infobox-details-title-text").should(
-      "not.exist"
+      "not.exist",
     );
 
     // Click on arealressurs shows details
     cy.get(resultPath2).click();
     cy.get(".infobox-container-side .infobox-details-title-text").should(
-      "be.visible"
+      "be.visible",
     );
     cy.get(".infobox-container-side .infobox-details-title-text").should(
       "contain",
-      "Detaljerte resultater"
+      "Detaljerte resultater",
     );
     cy.get(".infobox-container-side").contains("Faktaark");
     cy.get(".infobox-container-side").contains("Arealressurs: AR5 Arealtype");
@@ -206,11 +206,11 @@ describe("Click on Map with Selected Layers Tests", () => {
     // Click on naturtyper shows details
     cy.get(resultPath3).click();
     cy.get(".infobox-container-side .infobox-details-title-text").should(
-      "be.visible"
+      "be.visible",
     );
     cy.get(".infobox-container-side .infobox-details-title-text").should(
       "contain",
-      "Detaljerte resultater"
+      "Detaljerte resultater",
     );
     cy.get(".infobox-container-side").contains("Faktaark");
     cy.get(".infobox-container-side").contains("Hovednaturtype - skog");
@@ -221,13 +221,13 @@ describe("Click on Map with Selected Layers Tests", () => {
   it("Click on map second time should update results", () => {
     // Intercept requests
     cy.intercept(
-      "https://kart.artsdatabanken.no/WMS/artskart.aspx?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Artskart%2CRE%2CCR%2CEN%2CVU%2CNT%2CDD&query_layers=Artskart%2CRE%2CCR%2CEN%2CVU%2CNT%2CDD&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.14853105194119%2C11.61353515625%2C64.1685310519412%2C11.63353515625"
+      "https://kart.artsdatabanken.no/WMS/artskart.aspx?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Artskart%2CRE%2CCR%2CEN%2CVU%2CNT%2CDD&query_layers=Artskart%2CRE%2CCR%2CEN%2CVU%2CNT%2CDD&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.14853105194119%2C11.61353515625%2C64.1685310519412%2C11.63353515625",
     ).as("getFeatureInfoArt");
     cy.intercept(
-      "https://wms.nibio.no/cgi-bin/ar5?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Arealtype%2CJordbruksareal%2CTreslag&query_layers=Arealtype%2CJordbruksareal%2CTreslag&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.14853105194119%2C11.61353515625%2C64.1685310519412%2C11.63353515625"
+      "https://wms.nibio.no/cgi-bin/ar5?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Arealtype%2CJordbruksareal%2CTreslag&query_layers=Arealtype%2CJordbruksareal%2CTreslag&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.14853105194119%2C11.61353515625%2C64.1685310519412%2C11.63353515625",
     ).as("getFeatureInfoArea");
     cy.intercept(
-      "https://kart.miljodirektoratet.no/arcgis/services/naturtyper_hb13/mapserver/WMSServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=hovednaturtype_hb13_andre_viktige%2Chovednaturtype_hb13_ferskvann_vatmark%2Chovednaturtype_hb13_fjell%2Chovednaturtype_hb13_kulturlandskap%2Chovednaturtype_hb13_kyst_havstrand%2Chovednaturtype_hb13_myr_og_kilde%2Chovednaturtype_hb13_rasmark_berg_kantkratt%2Chovednaturtype_hb13_skog%2Cnaturtyper_hb13_alle&query_layers=hovednaturtype_hb13_andre_viktige%2Chovednaturtype_hb13_ferskvann_vatmark%2Chovednaturtype_hb13_fjell%2Chovednaturtype_hb13_kulturlandskap%2Chovednaturtype_hb13_kyst_havstrand%2Chovednaturtype_hb13_myr_og_kilde%2Chovednaturtype_hb13_rasmark_berg_kantkratt%2Chovednaturtype_hb13_skog%2Cnaturtyper_hb13_alle&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.14853105194119%2C11.61353515625%2C64.1685310519412%2C11.63353515625"
+      "https://kart.miljodirektoratet.no/arcgis/services/naturtyper_hb13/mapserver/WMSServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=hovednaturtype_hb13_andre_viktige%2Chovednaturtype_hb13_ferskvann_vatmark%2Chovednaturtype_hb13_fjell%2Chovednaturtype_hb13_kulturlandskap%2Chovednaturtype_hb13_kyst_havstrand%2Chovednaturtype_hb13_myr_og_kilde%2Chovednaturtype_hb13_rasmark_berg_kantkratt%2Chovednaturtype_hb13_skog%2Cnaturtyper_hb13_alle&query_layers=hovednaturtype_hb13_andre_viktige%2Chovednaturtype_hb13_ferskvann_vatmark%2Chovednaturtype_hb13_fjell%2Chovednaturtype_hb13_kulturlandskap%2Chovednaturtype_hb13_kyst_havstrand%2Chovednaturtype_hb13_myr_og_kilde%2Chovednaturtype_hb13_rasmark_berg_kantkratt%2Chovednaturtype_hb13_skog%2Cnaturtyper_hb13_alle&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.14853105194119%2C11.61353515625%2C64.1685310519412%2C11.63353515625",
     ).as("getFeatureInfoNatur");
 
     // Click on another position and wait for requests
@@ -296,7 +296,7 @@ describe("Click on Map with Selected Layers Tests", () => {
     cy.get("#layers-results-list").should("not.contain", "Naturtyper");
     cy.get("#layers-results-list").should(
       "not.contain",
-      "Naturtyper - DN Håndbok 13"
+      "Naturtyper - DN Håndbok 13",
     );
   });
 });

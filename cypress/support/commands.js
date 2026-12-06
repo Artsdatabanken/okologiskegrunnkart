@@ -25,11 +25,19 @@
 // Cypress.Commands.overwrite("visit", (originalFn, url, options) => { ... })
 
 // General import
-import "cypress-file-upload";
-
+Cypress.Commands.add(
+  "attachFile",
+  { prevSubject: "element" },
+  (subject, filePath, options) => {
+    const fullPath = filePath.startsWith("cypress/")
+      ? filePath
+      : `cypress/fixtures/${filePath}`;
+    return cy.wrap(subject).selectFile(fullPath, options);
+  },
+);
 // Start APP in desktop
 Cypress.Commands.add("startDesktop", () => {
-  cy.visit(Cypress.env("baseurl"));
+  cy.visit(Cypress.expose("baseurl"));
   cy.contains("Økologiske grunnkart");
   cy.contains("Mer info");
   cy.contains("Søk");
@@ -47,19 +55,19 @@ Cypress.Commands.add(
     const rect = canvas.getBoundingClientRect();
     const center = {
       x: rect.left + rect.width / 2,
-      y: rect.top + rect.height / 2
+      y: rect.top + rect.height / 2,
     };
 
     // Start dragging from the center of the map
     cy.log("mousedown", {
       clientX: center.x,
-      clientY: center.y
+      clientY: center.y,
     });
     canvas.dispatchEvent(
       new MouseEvent("mousedown", {
         clientX: center.x,
-        clientY: center.y
-      })
+        clientY: center.y,
+      }),
     );
 
     // Let Leaflet know the mouse has started to move. The diff between
@@ -68,43 +76,43 @@ Cypress.Commands.add(
     // the mouse moved just a tiny amount.
     cy.log("mousemove", {
       clientX: center.x,
-      clientY: center.y + 5
+      clientY: center.y + 5,
     });
     canvas.dispatchEvent(
       new MouseEvent("mousemove", {
         clientX: center.x,
         clientY: center.y + 5,
-        bubbles: true
-      })
+        bubbles: true,
+      }),
     );
 
     // After Leaflet knows mouse is moving, we move the mouse as depicted by the options.
     cy.log("mousemove", {
       clientX: center.x + rect.width * xMoveFactor,
-      clientY: center.y + rect.height * yMoveFactor
+      clientY: center.y + rect.height * yMoveFactor,
     });
     canvas.dispatchEvent(
       new MouseEvent("mousemove", {
         clientX: center.x + rect.width * xMoveFactor,
         clientY: center.y + rect.height * yMoveFactor,
-        bubbles: true
-      })
+        bubbles: true,
+      }),
     );
 
     // Now when we "release" the mouse, Leaflet will fire a "dragend" event and
     // the search should register that the drag has stopped and run callbacks.
     cy.log("mouseup", {
       clientX: center.x + rect.width * xMoveFactor,
-      clientY: center.y + rect.height * yMoveFactor
+      clientY: center.y + rect.height * yMoveFactor,
     });
     requestAnimationFrame(() => {
       canvas.dispatchEvent(
         new MouseEvent("mouseup", {
           clientX: center.x + rect.width * xMoveFactor,
           clientY: center.y + rect.height * yMoveFactor,
-          bubbles: true
-        })
+          bubbles: true,
+        }),
       );
     });
-  }
+  },
 );

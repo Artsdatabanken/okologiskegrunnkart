@@ -49,8 +49,8 @@ describe("Draw Polygon Tests", () => {
     cy.wait(100);
 
     // Intercept requests
-    cy.intercept(Cypress.env("baseapi") + "/rpc/arealstatistikk").as(
-      "getAreaReport"
+    cy.intercept(Cypress.expose("baseapi") + "/rpc/arealstatistikk").as(
+      "getAreaReport",
     );
 
     // Run report
@@ -73,27 +73,27 @@ describe("Draw Polygon Tests", () => {
     cy.get(".generic_element:nth-child(2)").contains("Kartverket");
     // Eiendommer
     cy.get(".generic_element:nth-child(3)").contains("Eiendommer", {
-      timeout: 15000
+      timeout: 15000,
     });
     cy.get(".generic_element:nth-child(3)").contains("Kartverket");
     // Arter Nasjonal Forvaltningsinteresse
     cy.get(".generic_element:nth-child(4)").contains(
-      "Arter Nasjonal Forvaltningsinteresse"
+      "Arter Nasjonal Forvaltningsinteresse",
     );
     cy.get(".generic_element:nth-child(4)").contains("Miljødirektoratet");
     // Breer
     cy.get(".generic_element:nth-child(5)").contains("Breer i Norge");
     cy.get(".generic_element:nth-child(5)").contains(
-      "Norges vassdrags- og energidirektorat"
+      "Norges vassdrags- og energidirektorat",
     );
     // Naturtyper - DN Håndbook 13
     cy.get(".generic_element:nth-child(6)").contains(
-      "Naturtyper - DN Håndbook 13"
+      "Naturtyper - DN Håndbook 13",
     );
     cy.get(".generic_element:nth-child(6)").contains("Miljødirektoratet");
     // Naturtyper - DN Håndbook 19
     cy.get(".generic_element:nth-child(7)").contains(
-      "Naturtyper - DN Håndbook 19"
+      "Naturtyper - DN Håndbook 19",
     );
     cy.get(".generic_element:nth-child(7)").contains("Miljødirektoratet");
     // Naturtyper - NiN Mdir
@@ -105,7 +105,7 @@ describe("Draw Polygon Tests", () => {
     // Innsjødatabase
     cy.get(".generic_element:nth-child(10)").contains("Innsjødatabase");
     cy.get(".generic_element:nth-child(10)").contains(
-      "Norges vassdrags- og energidirektorat"
+      "Norges vassdrags- og energidirektorat",
     );
     // Vannkraft - Magasin
     cy.get(".generic_element:nth-child(11)").contains("Vannkraft - Magasin");
@@ -113,7 +113,7 @@ describe("Draw Polygon Tests", () => {
     // Verneplan for Vassdrag
     cy.get(".generic_element:nth-child(12)").contains("Verneplan for Vassdrag");
     cy.get(".generic_element:nth-child(12)").contains(
-      "Norges vassdrags- og energidirektorat"
+      "Norges vassdrags- og energidirektorat",
     );
   });
 
@@ -128,13 +128,13 @@ describe("Draw Polygon Tests", () => {
     cy.get(".generic_element:nth-child(4)").contains("1");
     // Breer
     cy.get(".generic_element:nth-child(5) >>>>> .MuiBadge-badge").should(
-      "not.exist"
+      "not.exist",
     );
     // Naturtyper - DN Håndbook 13
     cy.get(".generic_element:nth-child(6)").contains("19");
     // Naturtyper - DN Håndbook 19
     cy.get(".generic_element:nth-child(7) >>>>> .MuiBadge-badge").should(
-      "not.exist"
+      "not.exist",
     );
     // Naturtyper - NiN Mdir
     cy.get(".generic_element:nth-child(8)").contains("7");
@@ -144,7 +144,7 @@ describe("Draw Polygon Tests", () => {
     cy.get(".generic_element:nth-child(10)").contains("74");
     // Vannkraft - Magasin
     cy.get(".generic_element:nth-child(11) >>>>> .MuiBadge-badge").should(
-      "not.exist"
+      "not.exist",
     );
     // Verneplan for Vassdrag
     cy.get(".generic_element:nth-child(12)").contains("2");
@@ -174,25 +174,25 @@ describe("Draw Polygon Tests", () => {
     cy.get(".polygon-details-content-wrapper").contains("(1.5%)");
 
     cy.get(".polygon-details-content-wrapper-description").contains(
-      "Slåttemyr"
+      "Slåttemyr",
     );
     cy.get(".polygon-details-content-wrapper-description").contains("D02");
     cy.get(".polygon-details-content-wrapper-description").contains("0.30 km²");
     cy.get(".polygon-details-content-wrapper-description").contains("(0.16%)");
     cy.get(".polygon-details-content-wrapper-description").contains(
-      "Myrer med slåttebetinget eller beitepåvirket"
+      "Myrer med slåttebetinget eller beitepåvirket",
     );
     cy.get(".polygon-details-content-wrapper-description").contains("Les mer");
     cy.get(".polygon-details-description-link").click({ multiple: true });
     cy.get(".polygon-details-content-wrapper-description").contains(
-      "Myrer med slåttebetinget eller beitepåvirket vegetasjon­ og preg."
+      "Myrer med slåttebetinget eller beitepåvirket vegetasjon­ og preg.",
     );
     cy.get(".polygon-details-content-wrapper-description").contains(
-      "Les mindre"
+      "Les mindre",
     );
     cy.get(".polygon-details-description-link-open").click({ multiple: true });
     cy.get(".polygon-details-content-wrapper-description").contains(
-      "Myrer med slåttebetinget eller beitepåvirket"
+      "Myrer med slåttebetinget eller beitepåvirket",
     );
     cy.get(".polygon-details-content-wrapper-description").contains("Les mer");
 

@@ -18,11 +18,11 @@ describe("Upload Polygon Tests", () => {
 
     // Upload polygon
     cy.get('span[title="Last opp polygon"] > button').click();
-    cy.fixture("test_01.geojson").then(fileContent => {
+    cy.fixture("test_01.geojson").then((fileContent) => {
       cy.get('input[type="file"]').attachFile({
         fileContent: fileContent.toString(),
         fileName: "test_01.geojson",
-        mimeType: "application/json"
+        mimeType: "application/json",
       });
     });
 
@@ -43,8 +43,8 @@ describe("Upload Polygon Tests", () => {
     cy.contains("Verneplan for Vassdrag");
     cy.get(".polygon-layers-item >>> input").click({ multiple: true });
     cy.wait(100);
-    cy.intercept(Cypress.env("baseapi") + "/rpc/arealstatistikk").as(
-      "getAreaReport"
+    cy.intercept(Cypress.expose("baseapi") + "/rpc/arealstatistikk").as(
+      "getAreaReport",
     );
     cy.get("#polygon-run-button").click();
     cy.contains("Valgte arealrapporter");
@@ -65,27 +65,27 @@ describe("Upload Polygon Tests", () => {
     cy.get(".generic_element:nth-child(2)").contains("Kartverket");
     // Eiendommer
     cy.get(".generic_element:nth-child(3)").contains("Eiendommer", {
-      timeout: 15000
+      timeout: 15000,
     });
     cy.get(".generic_element:nth-child(3)").contains("Kartverket");
     // Arter Nasjonal Forvaltningsinteresse
     cy.get(".generic_element:nth-child(4)").contains(
-      "Arter Nasjonal Forvaltningsinteresse"
+      "Arter Nasjonal Forvaltningsinteresse",
     );
     cy.get(".generic_element:nth-child(4)").contains("Miljødirektoratet");
     // Breer
     cy.get(".generic_element:nth-child(5)").contains("Breer i Norge");
     cy.get(".generic_element:nth-child(5)").contains(
-      "Norges vassdrags- og energidirektorat"
+      "Norges vassdrags- og energidirektorat",
     );
     // Naturtyper - DN Håndbook 13
     cy.get(".generic_element:nth-child(6)").contains(
-      "Naturtyper - DN Håndbook 13"
+      "Naturtyper - DN Håndbook 13",
     );
     cy.get(".generic_element:nth-child(6)").contains("Miljødirektoratet");
     // Naturtyper - DN Håndbook 19
     cy.get(".generic_element:nth-child(7)").contains(
-      "Naturtyper - DN Håndbook 19"
+      "Naturtyper - DN Håndbook 19",
     );
     cy.get(".generic_element:nth-child(7)").contains("Miljødirektoratet");
     // Naturtyper - NiN Mdir
@@ -97,7 +97,7 @@ describe("Upload Polygon Tests", () => {
     // Innsjødatabase
     cy.get(".generic_element:nth-child(10)").contains("Innsjødatabase");
     cy.get(".generic_element:nth-child(10)").contains(
-      "Norges vassdrags- og energidirektorat"
+      "Norges vassdrags- og energidirektorat",
     );
     // Vannkraft - Magasin
     cy.get(".generic_element:nth-child(11)").contains("Vannkraft - Magasin");
@@ -105,7 +105,7 @@ describe("Upload Polygon Tests", () => {
     // Verneplan for Vassdrag
     cy.get(".generic_element:nth-child(12)").contains("Verneplan for Vassdrag");
     cy.get(".generic_element:nth-child(12)").contains(
-      "Norges vassdrags- og energidirektorat"
+      "Norges vassdrags- og energidirektorat",
     );
   });
 
@@ -120,7 +120,7 @@ describe("Upload Polygon Tests", () => {
     cy.get(".generic_element:nth-child(4)").contains("21");
     // Breer
     cy.get(".generic_element:nth-child(5) >>>>> .MuiBadge-badge").should(
-      "not.exist"
+      "not.exist",
     );
     // Naturtyper - DN Håndbook 13
     cy.get(".generic_element:nth-child(6)").contains("19");
@@ -128,7 +128,7 @@ describe("Upload Polygon Tests", () => {
     cy.get(".generic_element:nth-child(7)").contains("11");
     // Naturtyper - NiN Mdir
     cy.get(".generic_element:nth-child(8) >>>>> .MuiBadge-badge").should(
-      "not.exist"
+      "not.exist",
     );
     // Naturvernområder
     cy.get(".generic_element:nth-child(9)").contains("18");
@@ -136,7 +136,7 @@ describe("Upload Polygon Tests", () => {
     cy.get(".generic_element:nth-child(10)").contains("1");
     // Vannkraft - Magasin
     cy.get(".generic_element:nth-child(11) >>>>> .MuiBadge-badge").should(
-      "not.exist"
+      "not.exist",
     );
     // Verneplan for Vassdrag
     cy.get(".generic_element:nth-child(12)").contains("1");
@@ -162,11 +162,11 @@ describe("Upload Polygon Tests", () => {
   it("Give warning when wrong file is uploaded", () => {
     // Upload wrong polygon file
     cy.get('span[title="Last opp polygon"] > button').click();
-    cy.fixture("not_geojson.geojson").then(fileContent => {
+    cy.fixture("not_geojson.geojson").then((fileContent) => {
       cy.get('input[type="file"]').attachFile({
         fileContent: fileContent.toString(),
         fileName: "not_geojson.geojson",
-        mimeType: "application/json"
+        mimeType: "application/json",
       });
     });
 
