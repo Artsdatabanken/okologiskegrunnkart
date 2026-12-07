@@ -46,11 +46,11 @@ describe("Click on Map with Selected Layers Tests", () => {
 
     // Intercept requests
     cy.intercept(
-      Cypress.env("baseapi") +
-        "/rpc/stedsnavn?lng=12.392578125&lat=64.63329214257159&zoom=7"
+      Cypress.expose("baseapi") +
+        "/rpc/stedsnavn?lng=12.392578125&lat=64.63329214257159&zoom=7",
     ).as("getPlaceData");
     cy.intercept(
-      "https://ws.geonorge.no/adresser/v1/sok?kommunenummer=5046&gardsnummer=85&bruksnummer=1&treffPerSide=100"
+      "https://ws.geonorge.no/adresser/v1/sok?kommunenummer=5046&gardsnummer=85&bruksnummer=1&treffPerSide=100",
     ).as("getAddressData");
 
     // Click on map
@@ -74,7 +74,7 @@ describe("Click on Map with Selected Layers Tests", () => {
     cy.get(".infobox-container-side.infobox-open").contains("Høylandet");
     cy.get(".infobox-container-side.infobox-open").contains("5046");
     cy.get(".infobox-container-side.infobox-open").contains(
-      "Skarlandssetran 1"
+      "Skarlandssetran 1",
     );
     cy.get(".infobox-container-side.infobox-open").contains("85 / 1");
     cy.get(".infobox-container-side").contains("64.6333° N 12.3926° Ø");
@@ -101,7 +101,7 @@ describe("Click on Map with Selected Layers Tests", () => {
 
     // Intercept request
     cy.intercept(
-      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr&query_layers=Fredete_arter_omr&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr&query_layers=Fredete_arter_omr&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfo");
 
     // Activate sublayer Fredete arter - områder
@@ -140,7 +140,7 @@ describe("Click on Map with Selected Layers Tests", () => {
 
     // Intercept request
     cy.intercept(
-      "https://wms.nibio.no/cgi-bin/ar5?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Arealtype&query_layers=Arealtype&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://wms.nibio.no/cgi-bin/ar5?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Arealtype&query_layers=Arealtype&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfo1");
 
     // Activate sublayer Arealressurs: AR5 Arealtype
@@ -169,7 +169,7 @@ describe("Click on Map with Selected Layers Tests", () => {
 
     // Intercept request
     cy.intercept(
-      "https://wms.nibio.no/cgi-bin/ar5?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Arealtype%2CJordbruksareal%2CTreslag&query_layers=Arealtype%2CJordbruksareal%2CTreslag&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125"
+      "https://wms.nibio.no/cgi-bin/ar5?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Arealtype%2CJordbruksareal%2CTreslag&query_layers=Arealtype%2CJordbruksareal%2CTreslag&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.62329214257159%2C12.382578125%2C64.6432921425716%2C12.402578125",
     ).as("getFeatureInfo2");
 
     // Activate all sublayers in Arealressurs
@@ -190,17 +190,17 @@ describe("Click on Map with Selected Layers Tests", () => {
     // Click on empty results doesn't change anything
     cy.get(resultPath1).click();
     cy.get(".infobox-container-side .infobox-details-title-text").should(
-      "not.exist"
+      "not.exist",
     );
 
     // Click on results shows details
     cy.get(resultPath2).click();
     cy.get(".infobox-container-side .infobox-details-title-text").should(
-      "be.visible"
+      "be.visible",
     );
     cy.get(".infobox-container-side .infobox-details-title-text").should(
       "contain",
-      "Detaljerte resultater"
+      "Detaljerte resultater",
     );
     cy.get(".infobox-container-side").contains("Faktaark");
     cy.get(".infobox-container-side").contains("Arealressurs: AR5 Arealtype");
@@ -213,17 +213,17 @@ describe("Click on Map with Selected Layers Tests", () => {
   it("Click on map second time should update results", () => {
     // Intercept requests
     cy.intercept(
-      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr&query_layers=Fredete_arter_omr&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.14853105194119%2C11.833261718750002%2C64.1685310519412%2C11.853261718750002"
+      "https://kart.miljodirektoratet.no/arcgis/services/artnasjonal/MapServer/WmsServer?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Fredete_arter_omr&query_layers=Fredete_arter_omr&info_format=application%2Fvnd.esri.wms_raw_xml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.14853105194119%2C11.833261718750002%2C64.1685310519412%2C11.853261718750002",
     ).as("getFeatureInfoArt");
     cy.intercept(
-      "https://wms.nibio.no/cgi-bin/ar5?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Arealtype%2CJordbruksareal%2CTreslag&query_layers=Arealtype%2CJordbruksareal%2CTreslag&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.14853105194119%2C11.833261718750002%2C64.1685310519412%2C11.853261718750002"
+      "https://wms.nibio.no/cgi-bin/ar5?request=GetFeatureInfo&service=WMS&version=1.3.0&x=128&y=128&width=255&height=255&layers=Arealtype%2CJordbruksareal%2CTreslag&query_layers=Arealtype%2CJordbruksareal%2CTreslag&info_format=application%2Fvnd.ogc.gml&crs=EPSG%3A4326&srs=EPSG%3A4326&bbox=64.14853105194119%2C11.833261718750002%2C64.1685310519412%2C11.853261718750002",
     ).as("getFeatureInfoArea");
 
     // Click on another position and wait for requests
     cy.get(".leaflet-container").click(600, 750);
     cy.get(".infobox-container-side .infobox-details-title-text").should(
       "contain",
-      "Detaljerte resultater"
+      "Detaljerte resultater",
     );
     cy.wait("@getFeatureInfoArt");
     cy.wait("@getFeatureInfoArea");

@@ -1,4 +1,5 @@
 import L from "leaflet";
+import { useNavigate } from "react-router-dom";
 import "./TileLayer.CachedOverview";
 // -- WEBPACK: Load styles --
 import "leaflet/dist/leaflet.css";
@@ -11,15 +12,18 @@ import PolygonActions from "./PolygonActions";
 import ArtsdatabankenLogo from "./ArtsdatabankenLogo";
 import KartVelger from "./KartVelger";
 import { checkPolylineIsValid } from "../Funksjoner/polylineTools";
+import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
+import markerIcon from "leaflet/dist/images/marker-icon.png";
+import markerShadow from "leaflet/dist/images/marker-shadow.png";
 
 var inactiveIcon = L.divIcon({ className: "inactive_point" });
 var activeIcon = L.divIcon({ className: "active_point" });
 
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
-  iconRetinaUrl: require("leaflet/dist/images/marker-icon-2x.png"),
-  iconUrl: require("leaflet/dist/images/marker-icon.png"),
-  shadowUrl: require("leaflet/dist/images/marker-shadow.png")
+  iconRetinaUrl: markerIcon2x,
+  iconUrl: markerIcon,
+  shadowUrl: markerShadow
 });
 
 const MAX_MAP_ZOOM_LEVEL = 20;
@@ -1089,4 +1093,9 @@ class Leaflet extends React.Component {
   }
 }
 
-export default Leaflet;
+function LeafletWithNavigate(props) {
+  const navigate = useNavigate();
+  return <Leaflet {...props} navigate={navigate} />;
+}
+
+export default LeafletWithNavigate;

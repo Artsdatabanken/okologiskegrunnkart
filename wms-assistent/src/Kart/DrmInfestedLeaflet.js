@@ -23,6 +23,7 @@ const DrmInfestedLeaflet = ({
             longitude={longitude}
             token={token}
             onClick={onClick}
+            navigate={this.props.navigate}
           />
         );
       }}

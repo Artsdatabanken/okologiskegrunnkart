@@ -26,7 +26,7 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
     // Pan window and zoom again
     cy.get(".leaflet-container").dragMapFromCenter({
       xMoveFactor: 0.6,
-      yMoveFactor: -1
+      yMoveFactor: -1,
     });
     cy.wait(350);
     cy.get('a[title="Zoom in"]').click();
@@ -34,8 +34,8 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
 
     // Intercept request
     cy.intercept(
-      Cypress.env("baseapi") +
-        "/rpc/punkt?lat=64.22250669960073&lng=12.623291015625"
+      Cypress.expose("baseapi") +
+        "/rpc/punkt?lat=64.22250669960073&lng=12.623291015625",
     ).as("getPolygon");
 
     // Polygon should be visible after clicking on map
@@ -62,8 +62,8 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
     cy.wait(100);
 
     // Intercept request
-    cy.intercept(Cypress.env("baseapi") + "/rpc/arealstatistikk").as(
-      "getAreaReport"
+    cy.intercept(Cypress.expose("baseapi") + "/rpc/arealstatistikk").as(
+      "getAreaReport",
     );
 
     // Run report
@@ -85,27 +85,27 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
     cy.get(".generic_element:nth-child(2)").contains("Kartverket");
     // Eiendommer
     cy.get(".generic_element:nth-child(3)").contains("Eiendommer", {
-      timeout: 15000
+      timeout: 15000,
     });
     cy.get(".generic_element:nth-child(3)").contains("Kartverket");
     // Arter Nasjonal Forvaltningsinteresse
     cy.get(".generic_element:nth-child(4)").contains(
-      "Arter Nasjonal Forvaltningsinteresse"
+      "Arter Nasjonal Forvaltningsinteresse",
     );
     cy.get(".generic_element:nth-child(4)").contains("Miljødirektoratet");
     // Breer
     cy.get(".generic_element:nth-child(5)").contains("Breer i Norge");
     cy.get(".generic_element:nth-child(5)").contains(
-      "Norges vassdrags- og energidirektorat"
+      "Norges vassdrags- og energidirektorat",
     );
     // Naturtyper - DN Håndbook 13
     cy.get(".generic_element:nth-child(6)").contains(
-      "Naturtyper - DN Håndbook 13"
+      "Naturtyper - DN Håndbook 13",
     );
     cy.get(".generic_element:nth-child(6)").contains("Miljødirektoratet");
     // Naturtyper - DN Håndbook 19
     cy.get(".generic_element:nth-child(7)").contains(
-      "Naturtyper - DN Håndbook 19"
+      "Naturtyper - DN Håndbook 19",
     );
     cy.get(".generic_element:nth-child(7)").contains("Miljødirektoratet");
     // Naturtyper - NiN Mdir
@@ -117,7 +117,7 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
     // Innsjødatabase
     cy.get(".generic_element:nth-child(10)").contains("Innsjødatabase");
     cy.get(".generic_element:nth-child(10)").contains(
-      "Norges vassdrags- og energidirektorat"
+      "Norges vassdrags- og energidirektorat",
     );
     // Vannkraft - Magasin
     cy.get(".generic_element:nth-child(11)").contains("Vannkraft - Magasin");
@@ -125,7 +125,7 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
     // Verneplan for Vassdrag
     cy.get(".generic_element:nth-child(12)").contains("Verneplan for Vassdrag");
     cy.get(".generic_element:nth-child(12)").contains(
-      "Norges vassdrags- og energidirektorat"
+      "Norges vassdrags- og energidirektorat",
     );
   });
 
@@ -138,25 +138,25 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
     cy.get(".generic_element:nth-child(3)").contains("1");
     // Arter Nasjonal Forvaltningsinteresse
     cy.get(".generic_element:nth-child(4) >>>>> .MuiBadge-badge").should(
-      "not.exist"
+      "not.exist",
     );
     // Breer
     cy.get(".generic_element:nth-child(5) >>>>> .MuiBadge-badge").should(
-      "not.exist"
+      "not.exist",
     );
     // Naturtyper - DN Håndbook 13
     cy.get(".generic_element:nth-child(6)").contains("1");
     // Naturtyper - DN Håndbook 19
     cy.get(".generic_element:nth-child(7) >>>>> .MuiBadge-badge").should(
-      "not.exist"
+      "not.exist",
     );
     // Naturtyper - NiN Mdir
     cy.get(".generic_element:nth-child(8) >>>>> .MuiBadge-badge").should(
-      "not.exist"
+      "not.exist",
     );
     // Naturvernområder
     cy.get(".generic_element:nth-child(9) >>>>> .MuiBadge-badge").should(
-      "not.exist"
+      "not.exist",
     );
     // Innsjødatabase
     cy.get(".generic_element:nth-child(10)").contains("9");
@@ -164,7 +164,7 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
     cy.get(".generic_element:nth-child(11)").contains("1");
     // Verneplan for Vassdrag
     cy.get(".generic_element:nth-child(12) >>>>> .MuiBadge-badge").should(
-      "not.exist"
+      "not.exist",
     );
   });
 
@@ -186,8 +186,8 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
 
     // Intercept request
     cy.intercept(
-      Cypress.env("baseapi") +
-        "/rpc/punkt?lat=64.22250669960073&lng=12.623291015625"
+      Cypress.expose("baseapi") +
+        "/rpc/punkt?lat=64.22250669960073&lng=12.623291015625",
     ).as("getPolygon");
 
     // Polygon should be visible after clicking on map
@@ -216,15 +216,15 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
     cy.get(".polygon-layers-item >>> input").click({ multiple: true });
     cy.wait(100);
     cy.get(
-      ".polygon-checkbox-content .polygon-layers-item:nth-child(6) input"
+      ".polygon-checkbox-content .polygon-layers-item:nth-child(6) input",
     ).click();
     cy.get(
-      ".polygon-checkbox-content .polygon-layers-item:nth-child(7) input"
+      ".polygon-checkbox-content .polygon-layers-item:nth-child(7) input",
     ).click();
 
     // Run area report
-    cy.intercept(Cypress.env("baseapi") + "/rpc/arealstatistikk").as(
-      "getAreaReport"
+    cy.intercept(Cypress.expose("baseapi") + "/rpc/arealstatistikk").as(
+      "getAreaReport",
     );
     cy.get("#polygon-run-button").click();
     cy.contains("Valgte arealrapporter");
@@ -237,12 +237,12 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
   it("Check list with area report results for kommune. If it fails, area report layers may have changed", () => {
     // Naturtyper - DN Håndbook 13
     cy.get(".generic_element:nth-child(1)").contains(
-      "Naturtyper - DN Håndbook 13"
+      "Naturtyper - DN Håndbook 13",
     );
     cy.get(".generic_element:nth-child(1)").contains("Miljødirektoratet");
     // Naturtyper - DN Håndbook 19
     cy.get(".generic_element:nth-child(2)").contains(
-      "Naturtyper - DN Håndbook 19"
+      "Naturtyper - DN Håndbook 19",
     );
     cy.get(".generic_element:nth-child(2)").contains("Miljødirektoratet");
   });
@@ -252,7 +252,7 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
     cy.get(".generic_element:nth-child(1)").contains("28");
     // Kommuner
     cy.get(".generic_element:nth-child(2) >>>>> .MuiBadge-badge").should(
-      "not.exist"
+      "not.exist",
     );
   });
 
@@ -278,8 +278,8 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
 
     // Intercept request
     cy.intercept(
-      Cypress.env("baseapi") +
-        "/rpc/punkt?lat=64.18366059975261&lng=12.609558105468752"
+      Cypress.expose("baseapi") +
+        "/rpc/punkt?lat=64.18366059975261&lng=12.609558105468752",
     ).as("getPolygon");
 
     // Polygon should be visible after clicking on map
@@ -306,21 +306,21 @@ describe("Select Polygon from Fylke, Kommune and Eiendom Tests", () => {
 
     // Unselect all reports and run only Fylke and Kommune
     cy.get(
-      ".polygon-checkbox-content .polygon-layers-item:nth-child(1) input"
+      ".polygon-checkbox-content .polygon-layers-item:nth-child(1) input",
     ).click();
     cy.get(
-      ".polygon-checkbox-content .polygon-layers-item:nth-child(2) input"
+      ".polygon-checkbox-content .polygon-layers-item:nth-child(2) input",
     ).click();
     cy.get(
-      ".polygon-checkbox-content .polygon-layers-item:nth-child(6) input"
+      ".polygon-checkbox-content .polygon-layers-item:nth-child(6) input",
     ).click();
     cy.get(
-      ".polygon-checkbox-content .polygon-layers-item:nth-child(7) input"
+      ".polygon-checkbox-content .polygon-layers-item:nth-child(7) input",
     ).click();
 
     // Run area report
-    cy.intercept(Cypress.env("baseapi") + "/rpc/arealstatistikk").as(
-      "getAreaReport"
+    cy.intercept(Cypress.expose("baseapi") + "/rpc/arealstatistikk").as(
+      "getAreaReport",
     );
     cy.get("#polygon-run-button").click();
     cy.contains("Valgte arealrapporter");

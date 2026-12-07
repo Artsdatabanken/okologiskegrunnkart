@@ -15,30 +15,22 @@
       href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
       rel="stylesheet"
     />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <base href="%PUBLIC_URL%/" />
+    <base href="/" />
     <title>Økologiske grunnkart</title>
   </head>
 
   <body>
     <noscript>
       <div style="text-align: center;max-width:600px;padding:20px;margin:auto;">
-        <h1 style="color:$dark-nin">Økologiske grunnkart</h1>
-        <h2 style="color:$medium-nin">JavaScript er deaktivert</h2>
+        <h1>Økologiske grunnkart</h1>
+        <h2>JavaScript er deaktivert</h2>
         <p>
           Vi har på dette tidspunktet ikke lagt inn støtte for sider uten
           JavaScript, men det står på planen.
         </p>
 
-        <h2 style="color:$medium-nin">Hjelp oss å forbedre siden</h2>
+        <h2>Hjelp oss å forbedre siden</h2>
         <p>
           Hvis du ønsker å hjelpe oss med å utvikle en bedre alternativ visning,
           eller har innspill vi bør ta høyde for, kontakt oss eller legg inn en
@@ -59,5 +51,6 @@
       To begin the development, run `npm start` or `yarn start`.
       To create a production bundle, use `npm run build` or `yarn build`.
     -->
+    <script type="module" src="/src/index.js"></script>
   </body>
 </html>
