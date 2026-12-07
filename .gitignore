@@ -28,3 +28,4 @@ cypress/videos
 cypress/screenshots
 
 lastejobb/Geonorge.NedlastingKlient/
+package-lock.json
